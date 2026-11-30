@@ -11,6 +11,8 @@ parameters for the next run.
 > reasoner, and the ACE learning loop. Hardware (STM32 firmware, power design,
 > chassis) and the ROS2 plumbing are covered in the thesis, not here.
 
+<p align="center"><img src="images/chassis_cad.png" width="420" alt="Robot chassis CAD"></p>
+
 Graduation project — HCMC University of Technology and Engineering, Faculty of
 Mechanical Engineering, Department of Mechatronics.
 All results reported below were measured **on the physical robot**, not in simulation.
@@ -60,6 +62,8 @@ flowchart TB
     PM --> LP[("learned_parameters.json")]
     LP -.->|loaded at next startup| R
 ```
+
+![Software architecture](images/software_architecture.png)
 
 **Three deliberately unusual design choices:**
 
@@ -428,6 +432,8 @@ flowchart LR
     H -->|yes| J["Applied live + persisted to<br/>learned_parameters.json"]
 ```
 
+![ACE pipeline in detail](images/ace_pipeline.png)
+
 ### 7.2 Telemetry and deterministic pattern mining
 
 The control loop appends one compact record per iteration — pose, safety score, obstacle
@@ -613,6 +619,8 @@ validation checks only *file size* (YAML > 100 B, PGM > 1 kB), never content: on
 inspection in RViz, **four of six maps were unusable**, showing wall segments duplicated
 by odometry drift accumulated during the in-place rotations that dominate the motion.
 
+![Minimum clearance per run, baseline vs after ACE](images/safety_min_clearance.png)
+
 ### 9.3 The ACE learning trajectory (six runs, E0–E5)
 
 | Session | Severity / pendulum | Recommendation and outcome |
@@ -628,6 +636,8 @@ three runs on one unchanged parameter set, with abort rates 51.3 / 59.6 / 52.7 %
 standard deviation of **4.4 pp** against a total baseline-to-learned difference of 6.9 pp.
 The claimed improvement is the same order as the noise it is measured against. No
 inferential statistics are reported at n = 3; the figures are directions, not estimates.
+
+![ACE learning trajectory E0–E5](images/ace_learning_trajectory.png)
 
 What the pilot *does* establish is that the mechanism behaved correctly wherever
 correctness is checkable independently of outcome: both rejection paths fired, the learner
@@ -651,6 +661,8 @@ J = 1.0·abort_rate + 0.5·min(stuck/min ÷ 2, 1) + 0.3·min(near_miss/min ÷ 20
 | Bayesian optimisation (GP surrogate) | 20 | 0.3615 | 0.1016 | 0.1990 | 0.6364 |
 | **ACE (LLM)** | 20 | **0.4146** | 0.1006 | 0.1990 | 0.5615 |
 | Random search | 20 | 0.3681 | 0.0822 | 0.1968 | 0.4667 |
+
+![Per-mission and best-so-far cost J for each optimiser](images/optimizer_comparison.png)
 
 One-way ANOVA does not reject equality of means, **F(2, 57) = 1.85, p = 0.167**. No
 optimiser improved over its own campaign. ACE was the *worst* of the three, though at

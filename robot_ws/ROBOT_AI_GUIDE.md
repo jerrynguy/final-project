@@ -296,7 +296,7 @@ tại explore, tại follow, hay tại logic chuyển bước của composite.
   mv learned_parameters.json learned_parameters.json.gazebo
   ```
 
-- **API key lộ trong repo**: `docker/run_hybrid_container.sh` hardcode `NVIDIA_API_KEY`,
+- **API key lộ trong repo** (đã gỡ khỏi script, nhưng vẫn còn trong lịch sử git): `docker/run_hybrid_container.sh` từng hardcode `NVIDIA_API_KEY`,
   `setup.md` chứa một GitHub PAT. Nếu repo từng push public thì revoke cả hai. Không liên
   quan tới robot nhưng để lâu thì quên.
 

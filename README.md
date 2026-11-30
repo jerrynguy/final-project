@@ -4,6 +4,8 @@ A mobile robot that takes a plain-English command, e.g. *"explore for 30 seconds
 turns it into a validated mission plan with an LLM, runs it with YOLO + LiDAR perception, and after each mission
 **reads its own logs and re-tunes its navigation parameters** (Agentic Context Engineering).
 
+<p align="center"><img src="docs/images/chassis_cad.png" width="420" alt="Robot chassis CAD: RPLIDAR, camera, Raspberry Pi 5, STM32, motor drivers"></p>
+
 Graduation project, HCMC University of Technology and Engineering (Mechatronics). Every result below comes from the **physical robot**, not simulation.
 
 📄 **[Full technical details →](docs/DETAILS.md)**
@@ -14,15 +16,7 @@ Graduation project, HCMC University of Technology and Engineering (Mechatronics)
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    U["User prompt"] --> P["LLM mission parser<br/>(text → typed mission graph)"]
-    P --> RT["20 Hz control loop (no LLM)<br/>YOLO11n + LiDAR fusion → reactive navigator"]
-    RT --> LA["Log analyzer<br/>(deterministic pattern mining)"]
-    LA --> AL["ACE learner (LLM)<br/>root cause + parameter suggestions"]
-    AL --> PM["Safety envelope + confidence gate"]
-    PM -.->|next mission| RT
-```
+![Software architecture](docs/images/software_architecture.png)
 
 The LLM runs **once before** a mission (parsing) and **once after** it (learning), and never inside the real-time loop.
 
@@ -42,6 +36,8 @@ The LLM runs **once before** a mission (parsing) and **once after** it (learning
 | Exploration, baseline → after ACE (n=3) | Abort rate 61.4% → 54.5%, stuck episodes 6.7 → 4.7 |
 | ACE vs Bayesian optimisation vs random search (20 missions each) | **No significant difference** (ANOVA p = 0.167). ACE was slightly worse |
 | Follow-person | Unreliable: a camera 14 cm above the floor sees only legs, so YOLO confidence is 0.29–0.53 |
+
+![ACE vs Bayesian optimisation vs random search](docs/images/optimizer_comparison.png)
 
 **What I learned.** The ACE loop worked as designed: it rejected unsafe changes, deferred low-confidence ones and never thrashed.
 But the controller's real faults had already been fixed by algorithm changes, so tuning 10 numbers had little left to gain.
