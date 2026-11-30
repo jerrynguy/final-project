@@ -6,6 +6,8 @@ turns it into a validated mission plan with an LLM, runs it with YOLO + LiDAR pe
 
 Graduation project, HCMC University of Technology and Engineering (Mechatronics). Every result below comes from the **physical robot**, not simulation.
 
+📄 **[Full technical details →](docs/DETAILS.md)**
+
 **Stack:** Python · ROS2 Humble (Nav2, SLAM Toolbox) · NVIDIA NeMo Agent Toolkit · Llama-3.1-70B via NIM · YOLO11n · Docker · Raspberry Pi 5 · STM32
 
 ---
@@ -72,7 +74,7 @@ src/multi_function_agent/_robot_vision_controller/
 └── navigation/navigation_reasoner.py   # reactive policy tuned by ACE
 ```
 
-Full design details, experiments and references are in the thesis.
+Full technical write-up (parser design, sensor fusion, safety envelope, all experiments): **[docs/DETAILS.md](docs/DETAILS.md)**
 
 ## License
 
